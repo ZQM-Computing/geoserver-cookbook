@@ -1,4 +1,4 @@
-# GeoServer Cookbook
+# GeoServer Cookbook — publish and validate OGC services from PostGIS
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -11,9 +11,11 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+## Purpose and scope
+
 A **GeoServer cookbook** for publishing, styling, federating, and securing OGC services with GeoServer and PostGIS. It is intended for GIS engineers and geospatial platform builders; validate each pattern against your own data, software versions, and operating environment before adopting it.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public — pattern 01 implemented with contract tests and a disposable GeoServer 2.28.6/PostGIS 16 integration workflow. Patterns 02–07 remain design-only drafts pending runtime validation. The integration test verifies synthetic-feature publication and retrieval through WFS, feature geometry/properties, native CRS and extent, and denial of anonymous access to the administrative REST API. It is not production certification.
 
