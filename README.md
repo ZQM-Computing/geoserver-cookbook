@@ -144,6 +144,4 @@ Report security issues to <zqmcomputing@gmail.com> — please do not open a publ
 
 ## License
 
-### License
-
 MIT — see [LICENSE](LICENSE). Third-party software and datasets retain their own terms.
