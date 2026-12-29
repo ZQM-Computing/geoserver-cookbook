@@ -15,7 +15,7 @@ A **GeoServer cookbook** for publishing, styling, federating, and securing OGC s
 
 ## Repository role and status
 
-**Status:** Active, public — pattern 01 implemented with contract tests and a disposable GeoServer 2.28.6/PostGIS 16 integration workflow. Patterns 02–07 remain design-only drafts pending runtime validation. The integration test verifies a synthetic feature through WFS; it is not production certification.
+**Status:** Active, public — pattern 01 implemented with contract tests and a disposable GeoServer 2.28.6/PostGIS 16 integration workflow. Patterns 02–07 remain design-only drafts pending runtime validation. The integration test verifies synthetic-feature publication and retrieval through WFS, feature geometry/properties, native CRS and extent, and denial of anonymous access to the administrative REST API. It is not production certification.
 
 **What this repository is:** GeoServer patterns — publishing PostGIS layers, SLD styling, workspace/datastore setup, OGC service configuration, and multi-node federation.
 
@@ -68,7 +68,7 @@ geoserver-cookbook/
 
 Run the local contract tests with `python -m unittest discover -s tests -v`. These tests cover XML escaping, PostGIS connection-parameter serialization, explicit native CRS configuration, and missing-setting rejection.
 
-The CI integration job provisions disposable PostGIS and GeoServer containers, creates a synthetic point feature, runs the publisher, then queries the published layer through WFS and asserts the feature properties, point coordinates, GeoServer native CRS, and native bounding box. It uses the official GeoServer 2.28.6 image and a pinned psycopg test dependency. The job does not use production data or credentials.
+The CI integration job provisions disposable PostGIS and GeoServer containers, creates a synthetic point feature, runs the publisher, then queries the published layer through WFS and asserts the feature properties, point coordinates, GeoServer native CRS, and native bounding box. It also verifies that an anonymous request to the administrative REST API is denied. It uses the official GeoServer 2.28.6 image and a pinned psycopg test dependency. The job does not use production data or credentials.
 
 The integration test proves the exercised publication path only. It does not establish production TLS, least-privilege database access, service-level authorization, performance under load, backup readiness, or compatibility with every GeoServer release. Before production use, verify native CRS, extent, attributes, intended service endpoints, access rules, and data publication rights.
 
