@@ -28,6 +28,10 @@ Geospatial developers and platform engineers who publish vector and raster data 
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - GeoServer 2.28.6 for the current integration workflow; validate version-specific behavior before using another release
