@@ -34,9 +34,10 @@ See [docs/installation.md](docs/installation.md) for software setup, platform pr
 
 ## Prerequisites
 
-- GeoServer 2.28.6 for the current integration workflow; validate version-specific behavior before using another release
-- PostGIS-backed PostgreSQL (see [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook))
-- Python 3.11+ for the example and tests
+- Java 17 or Java 21 (OpenJDK/Temurin) for GeoServer 2.28.x
+- GeoServer 2.28.6 to reproduce the current integration target; current production stable is a separate version decision
+- PostgreSQL with PostGIS enabled and an existing table (see [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook))
+- Python 3.11+ (standard library only) for the publisher and tests
 - Bash for local operations
 
 ## Quickstart
