@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   test:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     timeout-minutes: 30
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     steps:
@@ -25,6 +26,7 @@ jobs:
         run: find examples -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
 
   integration:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 15
     services:
